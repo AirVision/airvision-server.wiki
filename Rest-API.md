@@ -10,16 +10,16 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| position  | array [x, y, z]       | The position of the GPS of the device.                      |
+| position  | array [longitude, altitude, latitude]       | The position of the GPS of the device.                      |
 | gyroscope | array [x, y, z, w]    | The rotation quaternion of the gyroscope. This is _optional_. |
-| compass   | integer               | The rotation angle of the compass, in degrees.              |
+| compass   | int                   | The rotation angle of the compass, in degrees.              |
 | aircrafts | array of aircraft     | See below.                                                   |
 
 #### Aircraft:
 
 This represents an aircraft that was detected on the photo that was captured by a device. The position and size are scaled accordingly to the proportions of the captured photo, so that they are within the bounds [0,0] and [1,1] where [0,0] is the top left position and [1,1] is the bottom right position.
 
-Take note of the index of the aircraft within the array, the position of the aircraft will be used in the response to
+Take note of the index of the aircraft within the array, the position of the aircraft will be used in the response of
 the request.
 
 | Property | Type                  | Description      |
@@ -27,4 +27,19 @@ the request.
 | position | array [x, y]          | The center position of the aircraft on the screen of the device. |
 | size     | array [width, height] | The size of the aircraft on the screen of the device. |
 
+### Response
 
+| Property  | Type              | Description |
+|-----------|-------------------|-------------|
+| aircrafts | array of aircraft | See below.  |
+
+#### Aircraft:
+
+| Property  | Type                                  | Description                                                                |
+|-----------|---------------------------------------|----------------------------------------------------------------------------|
+| index     | int                                   | The index of the aircraft within the request.                              |
+| time      | int                                   | Timestamp at which the data was captured. Unix-time in seconds.            |
+| icao24    | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
+| position  | array [longitude, altitude, latitude] | The position of the aircraft.                                              |
+| velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
+| on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
