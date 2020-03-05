@@ -1,0 +1,30 @@
+## Request Visible Aircraft Info
+
+Attempts to request info from visible aircraft's that are captured by a camera. Multiple aircraft's can be requested. There's no guarantee that a matching aircraft will be found for every request.
+
+### Operation
+
+`GET /api/v1/visible_aircraft`
+
+### Request
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| position  | array [x, y, z]       | The position of the GPS of the device.                      |
+| gyroscope | array [x, y, z, w]    | The rotation quaternion of the gyroscope. This is _optional_. |
+| compass   | integer               | The rotation angle of the compass, in degrees.              |
+| aircrafts | array of aircraft     | See below.                                                   |
+
+#### Aircraft:
+
+This represents an aircraft that was detected on the photo that was captured by a device. The position and size are scaled accordingly to the proportions of the captured photo, so that they are within the bounds [0,0] and [1,1] where [0,0] is the top left position and [1,1] is the bottom right position.
+
+Take note of the index of the aircraft within the array, the position of the aircraft will be used in the response to
+the request.
+
+| Property | Type                  | Description      |
+|----------|-----------------------|------------------------------------------------------------------|
+| position | array [x, y]          | The center position of the aircraft on the screen of the device. |
+| size     | array [width, height] | The size of the aircraft on the screen of the device. |
+
+
