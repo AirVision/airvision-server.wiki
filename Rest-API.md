@@ -38,7 +38,7 @@ the request.
 | Property  | Type                                  | Description                                                                |
 |-----------|---------------------------------------|----------------------------------------------------------------------------|
 | index     | int                                   | The index of the aircraft within the request.                              |
-| _common properties_ | .. | ..         
+| _common [aircraft] properties_ | .. | ..         
 
 ## Request Aircrafts
 
@@ -57,7 +57,7 @@ the request.
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| aircrafts | array of aircraft     |  |
+| aircrafts | array of [aircraft]   | The aircraft's found within the area around the device position. |
 
 
 ## Aircraft
@@ -72,3 +72,4 @@ The following data will be present every time data for an aircraft is returned. 
 | velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
 
+[aircraft]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-2
