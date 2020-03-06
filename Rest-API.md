@@ -4,7 +4,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 
 ### Operation
 
-`GET /api/v1/visible_aircraft`
+`GET /v1/visible_aircraft`
 
 ### Request
 
@@ -44,7 +44,7 @@ the request.
 
 ### Operation
 
-`GET /api/v1/aircrafts`
+`GET /v1/aircrafts`
 
 ### Request
 
@@ -61,11 +61,23 @@ the request.
 
 ## Request aircraft
 
+Request data for a specific aircraft.
+
 ### Operation
 
-`GET /api/v1/aircraft`
+`GET /v1/aircraft`
 
-## 
+### Request
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+
+### Response
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| aircraft  | [aircraft]            | The aircraft data.                                          |
 
 ## Aircraft
 
