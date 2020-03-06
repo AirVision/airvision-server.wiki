@@ -38,8 +38,37 @@ the request.
 | Property  | Type                                  | Description                                                                |
 |-----------|---------------------------------------|----------------------------------------------------------------------------|
 | index     | int                                   | The index of the aircraft within the request.                              |
+| _common properties_ | .. | ..         
+
+## Request Aircrafts
+
+### Operation
+
+`GET /api/v1/aircrafts`
+
+### Request
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| position  | array [longitude, altitude, latitude]       | The position of the GPS of the device. |
+| size | array [longitude, latitude]    | The size of the area for which aircraft's should be looked up. |
+
+### Response
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| aircrafts | array of aircraft     |  |
+
+
+## Aircraft
+
+The following data will be present every time data for an aircraft is returned. These are common properties.
+
+| Property  | Type                                  | Description                                                                |
+|-----------|---------------------------------------|----------------------------------------------------------------------------|
 | time      | int                                   | Timestamp at which the data was captured. Unix-time in seconds.            |
 | icao24    | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
 | position  | array [longitude, altitude, latitude] | The position of the aircraft.                                              |
 | velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
+
