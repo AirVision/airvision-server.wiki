@@ -1,4 +1,4 @@
-## Request Visible Aircraft Info
+## Request Visible Aircraft
 
 Attempts to request info from visible aircraft's that are captured by a camera. Multiple aircraft's can be requested. There's no guarantee that a matching aircraft will be found for every request.
 
