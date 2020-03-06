@@ -59,7 +59,7 @@ the request.
 |-----------|-----------------------|-------------------------------------------------------------|
 | aircrafts | array of [aircraft]   | The aircraft's found within the area around the device position. |
 
-## Request aircraft
+## Request Aircraft
 
 Request data for a specific aircraft.
 
