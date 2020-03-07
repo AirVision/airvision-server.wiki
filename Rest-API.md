@@ -48,10 +48,10 @@ the request.
 
 ### Request
 
-| Property  | Type                  | Description                                                 |
-|-----------|-----------------------|-------------------------------------------------------------|
-| position  | array [longitude, altitude, latitude]       | The position of the GPS of the device. |
-| size | array [longitude, latitude]    | The size of the area for which aircraft's should be looked up. |
+| Property  | Type                                  | Description                                                 |
+|-----------|---------------------------------------|-------------------------------------------------------------|
+| position  | array [longitude, altitude, latitude] | The position of the GPS of the device. |
+| size      | array [longitude, latitude]           | The size of the area for which aircraft's should be looked up. |
 
 ### Response
 
@@ -78,6 +78,34 @@ Request data for a specific aircraft.
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | aircraft  | [aircraft]            | The aircraft data.                                          |
+
+## Request Aircraft Trajectory
+
+Request data for a specific aircraft.
+
+### Operation
+
+`GET /v1/aircraft_trajectory`
+
+### Request
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+
+### Response
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| points    | array of point        | See below.                                                  |
+
+### Point
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| time      | int                                   | Timestamp at which the point will be reached. Unix-time in seconds.                             |
+| position  | array [longitude, altitude, latitude] | The position.                               |
+| on_ground | boolean                               | If the position is on the surface.          |
 
 ## Aircraft
 
