@@ -77,7 +77,7 @@ Request data for a specific aircraft.
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| aircraft  | [aircraft]            | The aircraft data.                                          |
+| _[aircraft] properties_ | .. | ..
 
 ## Request Aircraft Trajectory
 
@@ -97,6 +97,7 @@ Request data for a specific aircraft.
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
+| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
 | points    | array of point        | See below.                                                  |
 
 ### Point
