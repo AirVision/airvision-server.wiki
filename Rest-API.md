@@ -81,7 +81,7 @@ Request data for a specific aircraft.
 
 ## Request Aircraft Trajectory
 
-Request data for a specific aircraft.
+Request data for the current trajectory of a specific aircraft. The request will fail if there isn't a current trajectory.
 
 ### Operation
 
