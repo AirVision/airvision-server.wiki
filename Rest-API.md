@@ -13,7 +13,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 | position  | array [longitude, altitude, latitude]       | The position of the GPS of the device.     |
 | gyroscope | array [x, y, z, w]    | The rotation quaternion of the gyroscope. This is _optional_.    |
 | compass   | int                   | The rotation angle of the compass, in degrees.                   |
-| fov       | array [x, y]          | The angles that represent the FOV (Field of View) of the camera. See below for more info. |
+| fov       | array [x, y]          | The angles (in degrees) that represent the FOV (Field of View) of the camera. See below for more info. |
 | aircrafts | array of aircraft     | See below.                                                       |
 
 #### FOV
