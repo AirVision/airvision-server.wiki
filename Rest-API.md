@@ -10,7 +10,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 
 | Property  | Type                  | Description                                                      |
 |-----------|-----------------------|------------------------------------------------------------------|
-| position  | array [latitude, longitude, altitude]       | The position of the GPS of the device.     |
+| position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the GPS of the device. |
 | gyroscope | array [x, y, z, w]    | The rotation quaternion of the gyroscope. This is _optional_.    |
 | compass   | int                   | The rotation angle of the compass, in degrees.                   |
 | fov       | array [x, y]          | The angles (in degrees) that represent the FOV (Field of View) of the camera. See below for more info. |
@@ -53,7 +53,7 @@ the request.
 
 | Property  | Type                                  | Description                                                 |
 |-----------|---------------------------------------|-------------------------------------------------------------|
-| position  | array [latitude, longitude, altitude] | The position of the GPS of the device. |
+| position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the GPS of the device. |
 | size      | array [latitude, longitude]           | The size of the area for which aircraft's should be looked up. |
 
 ### Response
@@ -108,7 +108,7 @@ Request data for the current trajectory of a specific aircraft. The request will
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | time      | int                                   | Timestamp at which the point will be reached. Unix-time in seconds.                             |
-| position  | array [latitude, longitude, altitude] | The position.                               |
+| position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position.                               |
 | on_ground | boolean                               | If the position is on the surface.          |
 
 ## Position
@@ -128,7 +128,7 @@ The following data will be present every time data for an aircraft is returned. 
 |-----------|---------------------------------------|----------------------------------------------------------------------------|
 | time      | int                                   | Timestamp at which the data was captured. Unix-time in seconds.            |
 | icao24    | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
-| position  | array [latitude, longitude, altitude] | The position of the aircraft.                                              |
+| position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the aircraft.                                              |
 | velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
 
