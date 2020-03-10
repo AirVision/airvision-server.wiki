@@ -111,6 +111,15 @@ Request data for the current trajectory of a specific aircraft. The request will
 | position  | array [latitude, longitude, altitude] | The position.                               |
 | on_ground | boolean                               | If the position is on the surface.          |
 
+## Position
+A geodetic position is represented by an array, the values at each index can are described below. The length of the array is always 2 or 3.
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 0 | latitude | double | The latitude, in degrees. |
+| 1 | longitude | double | The longitude, in degrees. |
+| 2 | altitude | double | The altitude, in meters. Is _optional_. |
+
 ## Aircraft
 
 The following data will be present every time data for an aircraft is returned. These are common properties.
