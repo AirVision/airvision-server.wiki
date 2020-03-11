@@ -11,7 +11,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 | Property  | Type                  | Description                                                      |
 |-----------|-----------------------|------------------------------------------------------------------|
 | position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the GPS of the device. |
-| rotation | array [x, y, z]    | The rotation angles of the mobile device around each axis, in radians. This is _optional_.    |
+| rotation | array [x, y, z]    | The rotation angles of the mobile device around each axis, in radians. Where z is up, x is east and y is north. |
 | fov       | array [x, y]          | The angles (in degrees) that represent the FOV (Field of View) of the camera. See below for more info. |
 | aircrafts | array of aircraft     | See below.                                                       |
 
