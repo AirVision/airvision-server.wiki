@@ -11,8 +11,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 | Property  | Type                  | Description                                                      |
 |-----------|-----------------------|------------------------------------------------------------------|
 | position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the GPS of the device. |
-| gyroscope | array [azumith, pitch, roll]    | The rotation angles of the gyroscope, in radians. This is _optional_.    |
-| compass   | int                   | The rotation angle of the compass, in degrees.                   |
+| rotation | array [azumith, pitch, roll]    | The rotation angles of the gyroscope, in radians. This is _optional_.    |
 | fov       | array [x, y]          | The angles (in degrees) that represent the FOV (Field of View) of the camera. See below for more info. |
 | aircrafts | array of aircraft     | See below.                                                       |
 
