@@ -93,13 +93,13 @@ Request data for the current trajectory of a specific aircraft. The request will
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+| id        | string                | Unique ICAO 24-bit address of the aircraft.                 |
 
 ### Response
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+| id        | string                | Unique ICAO 24-bit address of the aircraft.                 |
 | points    | array of point        | See below.                                                  |
 
 ### Point
@@ -126,7 +126,7 @@ The following data will be present every time data for an aircraft is returned. 
 | Property  | Type                                  | Description                                                                |
 |-----------|---------------------------------------|----------------------------------------------------------------------------|
 | time      | int                                   | Timestamp at which the data was captured. Unix-time in seconds.            |
-| icao24    | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
+| id        | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
 | position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the aircraft.                                              |
 | velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
