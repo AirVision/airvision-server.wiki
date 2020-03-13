@@ -143,5 +143,7 @@ The following data will be present every time data for an aircraft is returned. 
 | on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
 
 [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position)
+
 [airport](https://github.com/AirVision/airvision-server/wiki/Rest-API#airport)
+
 [aircraft]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-2
