@@ -88,28 +88,31 @@ Request data for the current trajectory of a specific aircraft. The request will
 
 ### Operation
 
-`GET /v1/aircraft_trajectory`
+`GET /v1/aircraft_flight`
 
 ### Request
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| id        | string                | Unique ICAO 24-bit address of the aircraft.                 |
+| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
 
 ### Response
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| id        | string                | Unique ICAO 24-bit address of the aircraft.                 |
-| points    | array of point        | See below.                                                  |
+| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+| track     | array of point        | The trajectory the aircraft is following. Can be null.      |
+| flight    | flight info           | The flight info. Can be null.                               |
 
 ### Point
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| time      | int                                   | Timestamp at which the point will be reached. Unix-time in seconds.                             |
-| position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position.                               |
-| on_ground | boolean                               | If the position is on the surface.          |
+| time      | int                   | Timestamp at which the point will be reached. Unix-time in seconds.        |
+| position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position.   |
+| on_ground | boolean               | If the position is on the surface.          |
+
+### Flight Info
 
 ## Position
 A geodetic position is represented by an array, the values at each index can are described below. The length of the array is always 2 or 3.
@@ -127,7 +130,7 @@ The following data will be present every time data for an aircraft is returned. 
 | Property  | Type                                  | Description                                                                |
 |-----------|---------------------------------------|----------------------------------------------------------------------------|
 | time      | int                                   | Timestamp at which the data was captured. Unix-time in seconds.            |
-| id        | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
+| icao24  | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
 | position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the aircraft.                                              |
 | velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
