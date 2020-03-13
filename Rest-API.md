@@ -82,9 +82,9 @@ Request data for a specific aircraft.
 |-----------|-----------------------|-------------------------------------------------------------|
 | _[aircraft] properties_ | .. | ..
 
-## Request Aircraft Trajectory
+## Request Aircraft Flight
 
-Request data for the current trajectory of a specific aircraft. The request will fail if there isn't a current trajectory.
+Request data for the current flight of a specific aircraft. The response can contain a track and flight info. Both will be missing if not information could be found.
 
 ### Operation
 
@@ -102,7 +102,7 @@ Request data for the current trajectory of a specific aircraft. The request will
 |-----------|-----------------------|-------------------------------------------------------------|
 | icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
 | track     | array of waypoint     | The trajectory the aircraft is following. Can be _null_ if not known. |
-| flight    | (flight info)[https://github.com/AirVision/airvision-server/wiki/Rest-API#flight-info] | The flight info. Can be _null_ if not known. See below. |
+| flight    | [flight info]         | The flight info. Can be _null_ if not known. See below. |
 
 ### Waypoint
 
@@ -145,14 +145,15 @@ A geodetic position is represented by an array, the values at each index can are
 
 The following data will be present every time data for an aircraft is returned. These are common properties.
 
-| Property  | Type                                  | Description                                                                |
-|-----------|---------------------------------------|----------------------------------------------------------------------------|
-| time      | int                                   | Timestamp at which the data was captured. Unix-time in seconds.            |
-| icao24  | string                                | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
-| position  | [position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position) | The position of the aircraft.                                              |
-| velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
-| on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
+| Property  | Type            | Description                                          |
+|-----------|-----------------|------------------------------------------------------|
+| time      | int             | Timestamp at which the data was captured. Unix-time in seconds.            |
+| icao24    | string          | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
+| position  | [position]      | The position of the aircraft.                                              |
+| velocity  | float           | The velocity (ground speed) of the aircraft. Is _optional_.                |
+| on_ground | boolean         | Whether the aircraft is on the ground.                                     |
 
+[flight info]: https://github.com/AirVision/airvision-server/wiki/Rest-API#flight-info
 [position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#position
 [airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
 [aircraft]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-2
