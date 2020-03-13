@@ -142,8 +142,6 @@ The following data will be present every time data for an aircraft is returned. 
 | velocity  | float                                 | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean                               | Whether the aircraft is on the ground.                                     |
 
-[position](https://github.com/AirVision/airvision-server/wiki/Rest-API#position)
-
-[airport](https://github.com/AirVision/airvision-server/wiki/Rest-API#airport)
-
+[position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#position
+[airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
 [aircraft]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-2
