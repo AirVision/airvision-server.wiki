@@ -117,7 +117,7 @@ Request data for the current trajectory of a specific aircraft. The request will
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | departure_airport | [airport]     | The departure airport. Can be _null_ if not known.          |
-| arrival_airport | airport         | The arrival airport. Can be _null_ if not known.            |
+| arrival_airport | [airport]         | The arrival airport. Can be _null_ if not known.            |
 | estimated_arrival_time| int       | The estimated arrival time. Unix-time in seconds.           |
 | on_ground | boolean               | If the position is on the surface.                          |
 
@@ -129,6 +129,17 @@ A geodetic position is represented by an array, the values at each index can are
 | 0 | latitude | double | The latitude, in degrees. |
 | 1 | longitude | double | The longitude, in degrees. |
 | 2 | altitude | double | The altitude, in meters. Is _optional_. |
+
+### Airport
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| icao      | string                | The ICAO code.                                              |
+| iata      | string                | The IATA code.                                              |
+| name      | string                | The name. Can include city name.                            |
+| city      | string                | The name of the city.                                       |
+| country   | string                | The name of the country.                                    |
+| position  | [position]            | The position.                                               |
 
 ## Aircraft
 
