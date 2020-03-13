@@ -101,8 +101,10 @@ Request data for the current flight of a specific aircraft. The response can con
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+| departure_airport | [airport]     | The departure airport. Can be _null_ if not known.          |
+| arrival_airport | [airport]       | The arrival airport. Can be _null_ if not known.            |
+| estimated_arrival_time| int       | The estimated arrival time. Unix-time in seconds. Can be _null_ if not known. |
 | track     | array of waypoint     | The trajectory the aircraft is following. Can be _null_ if not known. |
-| flight    | [flight info]         | The flight info. Can be _null_ if not known. See below. |
 
 ### Waypoint
 
@@ -111,15 +113,6 @@ Request data for the current flight of a specific aircraft. The response can con
 | time      | int                   | Timestamp at which the point will be reached. Unix-time in seconds.  |
 | position  | [position]            | The position.                                                        |
 | on_ground | boolean               | If the position is on the surface.                                   |
-
-### Flight Info
-
-| Property  | Type                  | Description                                                 |
-|-----------|-----------------------|-------------------------------------------------------------|
-| departure_airport | [airport]     | The departure airport. Can be _null_ if not known.          |
-| arrival_airport | [airport]         | The arrival airport. Can be _null_ if not known.            |
-| estimated_arrival_time| int       | The estimated arrival time. Unix-time in seconds.           |
-| on_ground | boolean               | If the position is on the surface.                          |
 
 ## Position
 A geodetic position is represented by an array, the values at each index can are described below. The length of the array is always 2 or 3.
@@ -153,7 +146,6 @@ The following data will be present every time data for an aircraft is returned. 
 | velocity  | float           | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean         | Whether the aircraft is on the ground.                                     |
 
-[flight info]: https://github.com/AirVision/airvision-server/wiki/Rest-API#flight-info
 [position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#position
 [airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
 [aircraft]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-2
