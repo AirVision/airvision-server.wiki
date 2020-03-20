@@ -1,3 +1,24 @@
+## Request
+
+Every request will either be a success or an error response. If the request is successful, the properties will be nested in a `data` property. For example:
+```
+{
+  "data": {
+    // response properties
+  }
+}
+```
+
+If the request resulted in an error, then the following response will be received.
+```
+{
+  "error": {
+    "code": 404,
+    "message": "An optional, more specific reason"
+  }
+}
+```
+
 ## Request Visible Aircraft
 
 Attempts to request info from visible aircraft's that are captured by a camera. Multiple aircraft's can be requested. There's no guarantee that a matching aircraft will be found for every request.
@@ -104,7 +125,7 @@ Request data for the current flight of a specific aircraft. The response can con
 | departure_airport | [airport]     | The departure airport. Can be _null_ if not known.          |
 | arrival_airport | [airport]       | The arrival airport. Can be _null_ if not known.            |
 | estimated_arrival_time| int       | The estimated arrival time. Unix-time in seconds. Can be _null_ if not known. |
-| track     | array of waypoint     | The trajectory the aircraft is following. Can be _null_ if not known. |
+| waypoints | array of waypoint     | The trajectory the aircraft is following. Can be _null_ if not known. |
 
 ### Waypoint
 
