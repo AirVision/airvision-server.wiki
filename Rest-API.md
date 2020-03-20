@@ -7,7 +7,7 @@ Every request will either be a success or an error response. If the request is s
 }
 ```
 
-If the request resulted in an error, then the following response will be received.
+If the request resulted in an error, then a response will be received with the following format.
 ```
 {
   "error": {
