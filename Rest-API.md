@@ -1,5 +1,3 @@
-## Request
-
 Every request will either be a success or an error response. If the request is successful, the properties will be nested in a `data` property. For example:
 ```
 {
