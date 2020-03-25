@@ -133,7 +133,7 @@ Request data for the current flight of a specific aircraft. The response can con
 | position  | [position]            | The position.                                                        |
 | on_ground | boolean               | If the position is on the surface.                                   |
 
-### Airport
+## Airport
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
