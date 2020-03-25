@@ -133,15 +133,6 @@ Request data for the current flight of a specific aircraft. The response can con
 | position  | [position]            | The position.                                                        |
 | on_ground | boolean               | If the position is on the surface.                                   |
 
-## Position
-A geodetic position is represented by an array, the values at each index can are described below. The length of the array is always 2 or 3.
-
-| Index | Name | Type | Description |
-|-------|------|------|-------------|
-| 0 | latitude | double | The latitude, in degrees. |
-| 1 | longitude | double | The longitude, in degrees. |
-| 2 | altitude | double | The altitude, in meters. Is _optional_. |
-
 ### Airport
 
 | Property  | Type                  | Description                                                 |
@@ -164,6 +155,15 @@ The following data will be present every time data for an aircraft is returned. 
 | position  | [position]      | The position of the aircraft.                                              |
 | velocity  | float           | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean         | Whether the aircraft is on the ground.                                     |
+
+## Position
+A geodetic position is represented by an array, the values at each index can are described below. The length of the array is always 2 or 3.
+
+| Index | Name | Type | Description |
+|-------|------|------|-------------|
+| 0 | latitude | double | The latitude, in degrees. |
+| 1 | longitude | double | The longitude, in degrees. |
+| 2 | altitude | double | The altitude, in meters. Is _optional_. |
 
 [position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#position
 [airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
