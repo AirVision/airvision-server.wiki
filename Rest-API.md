@@ -101,6 +101,28 @@ Request data for a specific aircraft.
 |-----------|-----------------------|-------------------------------------------------------------|
 | _[aircraft] properties_ | .. | ..
 
+## Request Aircraft Model
+
+Request model data for a specific aircraft.
+
+### Operation
+
+`GET /v1/aircraft_info`
+
+### Request
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+
+### Response
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| _properties_ | .. | ..
+
+Can respond with a `404` error if no model data was found.
+
 ## Request Aircraft Flight
 
 Request data for the current flight of a specific aircraft. The response can contain a track and flight info. Both will be missing if not information could be found.
