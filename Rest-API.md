@@ -101,9 +101,9 @@ Request data for a specific aircraft.
 |-----------|-----------------------|-------------------------------------------------------------|
 | _[aircraft] properties_ | .. | ..
 
-## Request Aircraft Model
+## Request Aircraft Info
 
-Request model data for a specific aircraft.
+Request information about a specific aircraft.
 
 ### Operation
 
