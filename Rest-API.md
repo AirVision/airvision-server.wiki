@@ -80,7 +80,7 @@ the request.
 |-----------|-----------------------|-------------------------------------------------------------|
 | aircrafts | array of [aircraft state]   | The aircraft's found within the area around the device position. |
 
-## Request Aircraft States
+## Request Aircraft States Around Position
 
 ### Operation
 
