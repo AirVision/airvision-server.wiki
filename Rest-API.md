@@ -72,7 +72,7 @@ the request.
 
 | Property  | Type                                  | Description                                                 |
 |-----------|---------------------------------------|-------------------------------------------------------------|
-| time      | int                                   | The time at which the state was applicable. Unix-time in seconds.     |
+| time      | int                                   | The time at which the state was applicable. Unix-time in seconds. Is _optional_. |
 
 ### Response
 
