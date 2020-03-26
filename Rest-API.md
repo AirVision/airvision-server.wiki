@@ -66,7 +66,7 @@ the request.
 
 ### Operation
 
-`GET /v1/aircraft/state/get-all`
+`GET /v1/aircraft/state/all`
 
 ### Request
 
@@ -84,7 +84,7 @@ the request.
 
 ### Operation
 
-`GET /v1/aircraft/state/get-all-around`
+`GET /v1/aircraft/state/all-around`
 
 ### Request
 
