@@ -17,13 +17,13 @@ If the request resulted in an error, then a response will be received with the f
 }
 ```
 
-## Request Visible Aircraft
+## Request Visible Aircraft States
 
 Attempts to request info from visible aircraft's that are captured by a camera. Multiple aircraft's can be requested. There's no guarantee that a matching aircraft will be found for every request.
 
 ### Operation
 
-`GET /v1/visible_aircraft`
+`GET /v1/aircraft/state/visible`
 
 ### Request
 
@@ -33,7 +33,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 | position  | [position]            | The position of the GPS of the device. |
 | rotation  | array [x, y, z]        | The rotation angles of the mobile device around each axis, in radians. Where z is up, x is east and y is north. |
 | fov       | array [x, y]          | The angles (in degrees) that represent the FOV (Field of View) of the camera. See below for more info. |
-| aircrafts | array of aircraft     | See below.                                                       |
+| aircrafts | array of aircraft | See below.                                                       |
 
 #### FOV
 
@@ -55,18 +55,36 @@ the request.
 |-----------|-------------------|-------------|
 | aircrafts | array of aircraft | See below.  |
 
-#### Aircraft:
+#### Aircraft State:
 
 | Property  | Type                                  | Description                                                                |
 |-----------|---------------------------------------|----------------------------------------------------------------------------|
-| index     | int                                   | The index of the aircraft within the request.                              |
-| _common [aircraft] properties_ | .. | ..         
+| index     | int                                   | The index of the aircraft state within the request.                              |
+| _common [aircraft state] properties_ | .. | ..         
 
-## Request Aircrafts
+## Request Aircraft States
 
 ### Operation
 
-`GET /v1/aircrafts`
+`GET /v1/aircraft/state/get-all`
+
+### Request
+
+| Property  | Type                                  | Description                                                 |
+|-----------|---------------------------------------|-------------------------------------------------------------|
+| time      | int                                   | The time at which the state was applicable. Unix-time in seconds.     |
+
+### Response
+
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| aircrafts | array of [aircraft state]   | The aircraft's found within the area around the device position. |
+
+## Request Aircraft States
+
+### Operation
+
+`GET /v1/aircraft/state/get-all-around`
 
 ### Request
 
@@ -79,15 +97,15 @@ the request.
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| aircrafts | array of [aircraft]   | The aircraft's found within the area around the device position. |
+| aircrafts | array of [aircraft state]   | The aircraft states found within the area around the device position. |
 
-## Request Aircraft
+## Request Aircraft State
 
-Request data for a specific aircraft.
+Request the state of a specific aircraft.
 
 ### Operation
 
-`GET /v1/aircraft`
+`GET /v1/aircraft/state/get`
 
 ### Request
 
@@ -107,7 +125,7 @@ Request information about a specific aircraft.
 
 ### Operation
 
-`GET /v1/aircraft_info`
+`GET /v1/aircraft/info`
 
 ### Request
 
@@ -121,7 +139,7 @@ Request information about a specific aircraft.
 |-----------|-----------------------|-------------------------------------------------------------|
 | _properties_ | .. | ..
 
-Can respond with a `404` error if no model data was found.
+Can respond with a `404` error if no information about the aircraft was found.
 
 ## Request Aircraft Flight
 
@@ -129,7 +147,7 @@ Request data for the current flight of a specific aircraft. The response can con
 
 ### Operation
 
-`GET /v1/aircraft_flight`
+`GET /v1/aircraft/flight`
 
 ### Request
 
@@ -166,9 +184,9 @@ Request data for the current flight of a specific aircraft. The response can con
 | country   | string                | The name of the country.                                    |
 | position  | [position]            | The position.                                               |
 
-## Aircraft
+## Aircraft State
 
-The following data will be present every time data for an aircraft is returned. These are common properties.
+The following data will be present every time data for an aircraft state is returned. These are common properties.
 
 | Property  | Type            | Description                                          |
 |-----------|-----------------|------------------------------------------------------|
@@ -189,4 +207,4 @@ A geodetic position is represented by an array, the values at each index can are
 
 [position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#position
 [airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
-[aircraft]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-2
+[aircraft state]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-state-2
