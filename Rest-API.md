@@ -53,7 +53,7 @@ the request.
 
 | Property  | Type              | Description |
 |-----------|-------------------|-------------|
-| aircrafts | array of aircraft | See below.  |
+| states | array of aircraft state | See below.  |
 
 #### Aircraft State:
 
