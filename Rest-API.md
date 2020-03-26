@@ -207,4 +207,4 @@ A geodetic position is represented by an array, the values at each index can are
 
 [position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#position
 [airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
-[aircraft state]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-state-2
+[aircraft state]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-state-1
