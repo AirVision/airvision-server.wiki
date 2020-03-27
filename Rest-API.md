@@ -30,7 +30,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 | Property  | Type                  | Description                                                      |
 |-----------|-----------------------|------------------------------------------------------------------|
 | time      | int                   | Timestamp at which the device data was collected. Unix-time in seconds.
-| position  | [position]            | The position of the GPS of the device. |
+| position  | [geodetic position]            | The position of the GPS of the device. |
 | rotation  | array [x, y, z]        | The rotation angles of the mobile device around each axis, in radians. Where z is up, x is east and y is north. |
 | fov       | array [x, y]          | The angles (in degrees) that represent the FOV (Field of View) of the camera. See below for more info. |
 | aircrafts | array of aircraft | See below.                                                       |
@@ -73,31 +73,13 @@ the request.
 | Property  | Type                                  | Description                                                 |
 |-----------|---------------------------------------|-------------------------------------------------------------|
 | time      | int                                   | The time at which the state was applicable. Unix-time in seconds. Is _optional_. |
+| bounds    | [geodetic bounds]                     | The bounds where the aircrafts should be located within. Is _optional_.
 
 ### Response
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | aircrafts | array of [aircraft state]   | The aircraft's found within the area around the device position. |
-
-## Request Aircraft States Around Position
-
-### Operation
-
-`GET /v1/aircraft/state/all-around`
-
-### Request
-
-| Property  | Type                                  | Description                                                 |
-|-----------|---------------------------------------|-------------------------------------------------------------|
-| position  | [position]                            | The position of the GPS of the device.                         |
-| size      | array [latitude, longitude]           | The size of the area for which aircraft's should be looked up. |
-
-### Response
-
-| Property  | Type                  | Description                                                 |
-|-----------|-----------------------|-------------------------------------------------------------|
-| aircrafts | array of [aircraft state]   | The aircraft states found within the area around the device position. |
 
 ## Request Aircraft State
 
@@ -170,7 +152,7 @@ Request data for the current flight of a specific aircraft. The response can con
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | time      | int                   | Timestamp at which the point will be reached. Unix-time in seconds.  |
-| position  | [position]            | The position.                                                        |
+| position  | [geodetic position]            | The position.                                                        |
 | on_ground | boolean               | If the position is on the surface.                                   |
 
 ## Airport
@@ -182,7 +164,7 @@ Request data for the current flight of a specific aircraft. The response can con
 | name      | string                | The name. Can include city name.                            |
 | city      | string                | The name of the city.                                       |
 | country   | string                | The name of the country.                                    |
-| position  | [position]            | The position.                                               |
+| position  | [geodetic position]            | The position.                                               |
 
 ## Aircraft State
 
@@ -192,11 +174,11 @@ The following data will be present every time data for an aircraft state is retu
 |-----------|-----------------|------------------------------------------------------|
 | time      | int             | Timestamp at which the data was captured. Unix-time in seconds.            |
 | icao24    | string          | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
-| position  | [position]      | The position of the aircraft.                                              |
+| position  | [geodetic position] | The position of the aircraft.                                              |
 | velocity  | float           | The velocity (ground speed) of the aircraft. Is _optional_.                |
 | on_ground | boolean         | Whether the aircraft is on the ground.                                     |
 
-## Position
+## Geodetic Position
 A geodetic position is represented by an array, the values at each index can are described below. The length of the array is always 2 or 3.
 
 | Index | Name | Type | Description |
@@ -205,6 +187,14 @@ A geodetic position is represented by an array, the values at each index can are
 | 1 | longitude | double | The longitude, in degrees. |
 | 2 | altitude | double | The altitude, in meters. Is _optional_. |
 
-[position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#position
+## Geodetic Bounds
+
+| Property  | Type            | Description                                          |
+|-----------|-----------------|------------------------------------------------------|
+| min       | [geodetic position] | The minimum. (north-west, top-left) |
+| max       | [geodetic position] | The maximum. (south-east, bottom-right) |
+
+[geodetic bounds]: https://github.com/AirVision/airvision-server/wiki/Rest-API#geodetic-bounds
+[geodetic position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#geodetic-position
 [airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
 [aircraft state]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-state-1
