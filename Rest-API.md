@@ -53,14 +53,7 @@ the request.
 
 | Property  | Type              | Description |
 |-----------|-------------------|-------------|
-| states | array of aircraft state | See below.  |
-
-#### Aircraft State:
-
-| Property  | Type                                  | Description                                                                |
-|-----------|---------------------------------------|----------------------------------------------------------------------------|
-| index     | int                                   | The index of the aircraft state within the request.                              |
-| _common [aircraft state] properties_ | .. | ..         
+| states | array of nullable [aircraft state] | The state at a specific index will be non-null if it was matched successfully. |
 
 ## Request Aircraft States
 
