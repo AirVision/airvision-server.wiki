@@ -53,7 +53,7 @@ the request.
 
 | Property  | Type              | Description |
 |-----------|-------------------|-------------|
-| states | array of nullable [aircraft state] | The state at a specific index will be non-null if it was matched successfully. |
+| states | array of _nullable_ [aircraft state] | The state at a specific index will be non-null if it was matched successfully. |
 
 ## Request Aircraft States
 
