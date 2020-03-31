@@ -23,7 +23,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 
 ### Operation
 
-`GET /v1/aircraft/state/visible`
+`GET|POST /v1/aircraft/state/visible`
 
 ### Request
 
@@ -59,7 +59,7 @@ the request.
 
 ### Operation
 
-`GET /v1/aircraft/state/all`
+`GET|POST /v1/aircraft/state/all`
 
 ### Request
 
@@ -80,7 +80,7 @@ Request the state of a specific aircraft.
 
 ### Operation
 
-`GET /v1/aircraft/state/get`
+`GET|POST /v1/aircraft/state/get`
 
 ### Request
 
@@ -100,7 +100,7 @@ Request information about a specific aircraft.
 
 ### Operation
 
-`GET /v1/aircraft/info`
+`GET|POST /v1/aircraft/info`
 
 ### Request
 
@@ -122,7 +122,7 @@ Request data for the current flight of a specific aircraft. The response can con
 
 ### Operation
 
-`GET /v1/aircraft/flight`
+`GET|POST /v1/aircraft/flight`
 
 ### Request
 
