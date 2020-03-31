@@ -167,8 +167,10 @@ The following data will be present every time data for an aircraft state is retu
 |-----------|-----------------|------------------------------------------------------|
 | time      | int             | Timestamp at which the data was captured. Unix-time in seconds.            |
 | icao24    | string          | Unique ICAO 24-bit address of the aircraft. Can be used in later requests. |
-| position  | [geodetic position] | The position of the aircraft.                                              |
-| velocity  | float           | The velocity (ground speed) of the aircraft. Is _optional_.                |
+| position  | [geodetic position] | The position of the aircraft.                                          |
+| velocity  | float           | The velocity (ground speed) of the aircraft (in m/s). Is _optional_.       |
+| vertical_rate | float       | The vertical speed of the aircraft (in m/s). Is _optional_.                |
+| heading   | float           | The heading of the aricraft (in degrees).                                  |
 | on_ground | boolean         | Whether the aircraft is on the ground.                                     |
 
 ## Geodetic Position
