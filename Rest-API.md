@@ -190,4 +190,4 @@ A geodetic position is represented by an array, the values at each index can are
 [geodetic bounds]: https://github.com/AirVision/airvision-server/wiki/Rest-API#geodetic-bounds
 [geodetic position]: https://github.com/AirVision/airvision-server/wiki/Rest-API#geodetic-position
 [airport]: https://github.com/AirVision/airvision-server/wiki/Rest-API#airport
-[aircraft state]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-state-1
+[aircraft state]: https://github.com/AirVision/airvision-server/wiki/Rest-API#aircraft-state
