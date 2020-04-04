@@ -135,7 +135,7 @@ Request data for the current flight of a specific aircraft. The response can con
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
-| number    | string                | The flight number. Is _optional_.
+| number    | string                | The flight number. Can be _null_ if not known.
 | departure_airport | [airport]     | The departure airport. Can be _null_ if not known.          |
 | arrival_airport | [airport]       | The arrival airport. Can be _null_ if not known.            |
 | estimated_arrival_time| int       | The estimated arrival time. Unix-time in seconds. Can be _null_ if not known. |
