@@ -146,8 +146,7 @@ Request data for the current flight of a specific aircraft. The response can con
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | time      | int                   | Timestamp at which the point will be reached. Unix-time in seconds.  |
-| position  | [geodetic position]            | The position.                                                        |
-| on_ground | boolean               | If the position is on the surface.                                   |
+| pos       | [geodetic position]   | The position.                                               |
 
 ## Airport
 
