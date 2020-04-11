@@ -92,7 +92,7 @@ Request the state of a specific aircraft.
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| _[aircraft] properties_ | .. | ..
+| _[aircraft state] properties_ | .. | ..
 
 ## Request Aircraft Info
 
