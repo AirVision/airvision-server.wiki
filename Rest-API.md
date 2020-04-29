@@ -171,6 +171,7 @@ The following data will be present every time data for an aircraft state is retu
 | velocity  | float           | The velocity (ground speed) of the aircraft (in m/s). Is _optional_.       |
 | vertical_rate | float       | The vertical speed of the aircraft (in m/s). Is _optional_.                |
 | heading   | float           | The heading of the aricraft (in degrees).                                  |
+| weight_category | string    | The weight category. Is _optional_. Can be any value of `ultralight`, `light`, `normal`, `heavy` or `veryheavy`. |
 
 ## Geodetic Position
 A geodetic position is represented by an array, the values at each index can are described below. The length of the array is always 2 or 3.
