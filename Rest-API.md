@@ -57,6 +57,8 @@ the request.
 
 ## Request Aircraft States
 
+Requests all the states of aircraft that are currently flying. Optionally within bounds and at a specific time.
+
 ### Operation
 
 `GET|POST /v1/aircraft/state/all`
