@@ -137,7 +137,7 @@ Request information about a specific aircraft.
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | name      | string                | The name of the engine.                                     |
-| country   | int                   | The amount of engines of this specific type.                |
+| count     | int                   | The amount of engines of this specific type.                |
 
 Can respond with a `404` error if no information about the aircraft was found.
 
