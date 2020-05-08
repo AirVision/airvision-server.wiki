@@ -31,7 +31,7 @@ Attempts to request info from visible aircraft's that are captured by a camera. 
 |-----------|-----------------------|------------------------------------------------------------------|
 | time      | int                   | Timestamp at which the device data was collected. Unix-time in seconds.
 | position  | [geodetic position]            | The position of the GPS of the device. |
-| rotation  | array [x, y, z]        | The rotation angles of the mobile device around each axis, in degrees. Where z is up, x is east and y is north. |
+| rotation  | array [x, y, z, w]    | The rotation quaternion of the mobile device. |
 | fov       | array [x, y]          | The angles (in degrees) that represent the FOV (Field of View) of the camera. See below for more info. |
 | aircrafts | array of aircraft | See below.                                                       |
 
