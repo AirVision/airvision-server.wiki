@@ -92,9 +92,7 @@ Request the state of a specific aircraft.
 
 ### Response
 
-| Property  | Type                  | Description                                                 |
-|-----------|-----------------------|-------------------------------------------------------------|
-| _[aircraft state] properties_ | .. | ..
+[aircraft state]
 
 ## Request Aircraft Info
 
@@ -114,7 +112,32 @@ Request information about a specific aircraft.
 
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
-| _properties_ | .. | ..
+| icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
+| model     | string                | Name of the model.                                          |
+| owner     | string                | Name of the owner. Is _optional_.                           |
+| type      | string                | The type. Is _optional_. Can be any value of `LandPlane`, `SeaPlane`, `Amphibian`, `Helicopter`, `Dirigible` or `Glider`. |
+| manufacturer | manufacturer       | Manufacturer. Is _optional_.                                |
+| weight_category | string          | The weight category. Is _optional_. Can be any value of `Ultralight`, `Light`, `Normal`, `Heavy` or `VeryHeavy`. |
+| engines   | engines               | Engines information. Is _optional_.                         |
+
+### Manufacturer
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| name      | string                | The name.
+| country   | string                | The country. Is _optional_.
+
+### Engines
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| type      | string                | The type. Is _optional_. Can be any value of `Piston`, `Turboprop` or `Jet` |
+| count     | int                   | The amount of engines. Is _optional_.                       |
+| entries   | engine entry          | The engines entries. Is _optional_.                         |
+
+### Engine entry
+| Property  | Type                  | Description                                                 |
+|-----------|-----------------------|-------------------------------------------------------------|
+| name      | string                | The name of the engine.                                     |
+| country   | int                   | The amount of engines of this specific type.                |
 
 Can respond with a `404` error if no information about the aircraft was found.
 
@@ -137,11 +160,11 @@ Request data for the current flight of a specific aircraft. The response can con
 | Property  | Type                  | Description                                                 |
 |-----------|-----------------------|-------------------------------------------------------------|
 | icao24    | string                | Unique ICAO 24-bit address of the aircraft.                 |
-| number    | string                | The flight number. Can be _null_ if not known.
-| departure_airport | [airport]     | The departure airport. Can be _null_ if not known.          |
-| arrival_airport | [airport]       | The arrival airport. Can be _null_ if not known.            |
-| estimated_arrival_time| int       | The estimated arrival time. Unix-time in seconds. Can be _null_ if not known. |
-| waypoints | array of waypoint     | The trajectory the aircraft is following. Can be _null_ if not known. |
+| number    | string                | The flight number. Is _optional_.
+| departure_airport | [airport]     | The departure airport. Is _optional_.
+| arrival_airport | [airport]       | The arrival airport. Is _optional_.
+| estimated_arrival_time| int       | The estimated arrival time. Unix-time in seconds. Is _optional_.
+| waypoints | array of waypoint     | The trajectory the aircraft is following. Is _optional_.
 
 ### Waypoint
 
