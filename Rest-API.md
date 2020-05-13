@@ -131,13 +131,7 @@ Request information about a specific aircraft.
 |-----------|-----------------------|-------------------------------------------------------------|
 | type      | string                | The type. Is _optional_. Can be any value of `Piston`, `Turboprop` or `Jet` |
 | count     | int                   | The number of engines. Is _optional_.                       |
-| entries   | engine entry          | The engines entries. Is _optional_.                         |
-
-### Engine entry
-| Property  | Type                  | Description                                                 |
-|-----------|-----------------------|-------------------------------------------------------------|
-| name      | string                | The name of the engine.                                     |
-| count     | int                   | The number of engines of this specific type.                |
+| name      | string                | The engines name. Is _optional_.                            |
 
 Can respond with a `404` error if no information about the aircraft was found.
 
